@@ -1,0 +1,100 @@
+{
+  "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-cli2-config-schema.json",
+  "config": {
+    // Defaults in this file is commented.
+    "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-config-schema.json",
+
+    "MD010": { "spaces_per_tab": 2 },
+    "MD013": { "line_length": 120, "severity": "warning" },
+    "MD033": false,
+    "MD035": { "style": "---" },
+    "MD041": { "allow_preamble": true },
+    "MD043": false,
+    "MD046": { "style": "fenced" },
+    "MD060": { "aligned_delimiter": true, "style": "aligned" },
+
+    // region table-format
+    // markdownlint-rule-table-format: https://github.com/swirle13/markdownlint-rule-table-format
+    "table-format": {
+      // "style": "aligned", // Default "aligned"
+      "aligned_delimiter": true
+      // "fix": true, // Default true
+      // "fixApplicator": true // Default true
+    },
+    // endregion table-format
+
+    // region SemBr
+    // (Semantic Line Breaks) https://codeberg.org/larriereguichet/sembr/src/branch/main/packages/markdownlint-rule-sembr
+    // SEMBR001 - Line starts with punctuation that belongs to the previous line
+    // Tags: whitespace, sembr
+    // A line must not start with : ; ! ? » , or ). That punctuation closes the previous line and belongs at its end.
+    "SEMBR001": true,
+
+    // SEMBR002 - Ordinary space where French typography requires a non-breaking one
+    // Tags: whitespace, sembr
+    // Fixable: violations can be fixed by tooling
+    "SEMBR002": true,
+
+    // SEMBR003 - Semantic line break style
+    // Tags: sembr
+    // Fixable: violations can be fixed by tooling
+    // Parameters:
+    //   - style:          the break style to enforce (string, default: one-sentence-per-line)
+    //   - abbreviations:  full stops that do not end a sentence (string[], default [])
+    //   - short_sentence: the longest sentence that may share a line, in columns (number, no default). Only semantic-breaks-only reads it.
+    "SEMBR003": {
+      "style": "one-sentence-per-line",
+      "abbreviations": [],
+      "short_sentence": 58 // Only semantic-breaks-only reads it.
+    },
+
+    // SEMBR004 - A code span is split across lines
+    // Tags: code, sembr
+    // Fixable: no.
+    // A code span broken across two lines still renders correctly.
+    // But a search for the identifier no longer finds it in the source.
+    "SEMBR004": false,
+
+    // SEMBR005 - A line ends on a function word, so the break fell mid-clause
+    // Tag: sembr-measure
+    // Fixable: no. Moving a break is a reflow; use sembr-format
+    // Parameters:
+    //   - function_words: words a clause never ends on, added to the built-in English and French list (string[], default [])
+    "SEMBR005": false
+    // endregion SemBr
+  },
+
+  // region Settings
+  // Include a custom rule package
+  "customRules": [
+    "markdownlint-rule-table-format",
+    "markdownlint-rule-sembr"
+  ],
+
+  "gitignore": true,
+  "globs": ["**/*.md"],
+
+  // Define glob expressions to ignore
+  "ignores": [
+    ".devtools-oxc/",
+    "**/.git",
+    "**/bower_components",
+    "**/node_modules",
+    "**/vendor",
+    "LICENSE",
+    "output/"
+  ],
+
+  // "modulePaths": [],
+  "noBanner": true,
+  "noInlineConfig": false
+  // "outputFormatters": [
+  //   [
+  //     "markdownlint-cli2-formatter-template",
+  //     {
+  //       "template": "::${errorSeverity:${errorSeverity}}${errorSeverity!error} file=${fileName},line=${lineNumber},${columnNumber:col=${columnNumber},}title=${ruleName}::${ruleDescription}"
+  //     }
+  //   ]
+  // ]
+  // endregion Settings
+}

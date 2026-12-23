@@ -1,0 +1,75 @@
+[files]
+  extend-exclude = [
+    ".agents",
+    ".codegraph",
+    ".codex",
+    ".github",
+    "**cache**",
+    ".vitepress/cache",
+    ".vitepress/dist",
+    ".vscode",
+    "node_modules",
+    "project-words.txt"
+  ]
+
+[default]
+  extend-ignore-identifiers-re = []
+
+  extend-ignore-words-re = []
+
+  extend-ignore-re = [
+    # # typos:ignore-line
+    "(?m)^.*(#|//)\\s*typos:ignore-line$",
+    # # typos:ignore-next-line
+    "(#|//)\\s*typos:ignore-next-line\n.*",
+    # # typos:off # typos:on
+    "(?s)(#|//)\\s*typos:off.*?\\n\\s*(#|//)\\s*typos:on",
+    # <!-- typos:off --> <!-- typos:on -->
+    "(?s)<!--\\s*typos:off\\s*-->.*?<!--\\s*typos:on\\s*-->",
+  ]
+
+[default.extend-identifiers]
+  # More examples of identifiers: typos --identifiers
+  # Map identifier typos to their corrections.
+  # <identifier> = "<correction>"
+  StylLua  = "StylLua"
+  arbitre  = "arbitre"
+  ot       = "ot"        # Older then
+  chage    = "chage"     # Command
+  exportfs = "exportfs"  # Command
+  mke2fs   = "mke2fs"    # Command
+  oscap    = "oscap"     # Command OpenSCAP
+  brite    = "brite"     # FIGlet font
+  characte = "characte"  # FIGlet font
+  fireing_ = "fireing_"  # FIGlet font
+  sketchs  = "sketchs"   # FIGlet font
+
+[default.extend-words]
+  # More examples of words: typos --words
+  # Map word typos to their corrections.
+  # <typo> = "<correction>"
+  scap       = "scap"        # Command OpenSCAP
+  caligraphy = "caligraphy"  # FIGlet font
+  ue         = "ue"          # FIGlet font
+  HASS       = "HASS"
+  # antfu        = "antfu"
+  # Attributify  = "Attributify"
+  # giscus       = "giscus"
+  # Gitcus       = "Gitcus"
+  # headlessui   = "headlessui"
+  # hedgedoc     = "hedgedoc"
+  # iconify      = "iconify"
+  # mambaforge   = "mambaforge"
+  # mathjax      = "mathjax"
+  # miniforge    = "miniforge"
+  # nolebase     = "nolebase"
+  # octicon      = "octicon"
+  # pipenv       = "pipenv"
+  # pixi         = "pixi"
+  # unlazy       = "unlazy"
+  # unocss       = "unocss"
+  # unplugin     = "unplugin"
+  # vitepress    = "vitepress"
+  # vuedraggable = "vuedraggable"
+  # vueuse       = "vueuse"
+  # xlink        = "xlink"

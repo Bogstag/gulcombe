@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "antfu.iconify",
+    "antfu.unocss",
+    "antfu.vite",
+    "davidanson.vscode-markdownlint",
+    "oxc.oxc-vscode",
+    "tekumara.typos-vscode",
+    "typescriptteam.native-preview",
+    "vitest.explorer",
+    "VoidZero.vite-plus-extension-pack",
+    "vue.volar",
+  ]
+}
