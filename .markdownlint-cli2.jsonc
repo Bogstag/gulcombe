@@ -1,100 +1,117 @@
 {
   "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-cli2-config-schema.json",
+  // file://./node_modules/markdownlint-cli2/schema/markdownlint-cli2-config-schema.json
+  // file:///home/bogge/.markdownlint-cli2.jsonc
   "config": {
-    // Defaults in this file is commented.
     "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-config-schema.json",
-
+    // "MD001": { "front_matter_title": "" },
+    "MD003": { "style": "atx" },
+    "MD004": { "style": "dash" },
+    "MD007": {
+      "indent": 2,
+      "start_indented": false,
+      "start_indent": 2
+    },
     "MD010": { "spaces_per_tab": 2 },
-    "MD013": { "line_length": 120, "severity": "warning" },
+    "MD013": {
+      // VSCode, Obsidian and VitePress can handle long lines in prose.
+      "line_length": 300,
+      "tables": false,
+      "severity": "warning"
+    },
+    "MD018": true,
+    // "MD022": { "include_front_matter": false },
+    // "MD025": { "front_matter_title": "" },
+    "MD029": { "style": "one" },
     "MD033": false,
     "MD035": { "style": "---" },
     "MD041": { "allow_preamble": true },
-    "MD043": false,
+    // "MD041": { "allow_preamble": true, "front_matter_title": "" },
+    "MD043": {
+      // List of headings
+      "headings": ["% [a-öA-Ö]{4,}", "*"],
+      // Match case of headings
+      "match_case": false
+    },
+    "MD044": {
+      "names": [
+        "CLI",
+        "CUDA",
+        "GeForce",
+        "GitHub",
+        "JavaScript",
+        "PowerShell",
+        "TUI",
+        "TypeScript",
+        "UI",
+        "VitePress",
+        "VSCode"
+      ],
+      "code_blocks": true,
+      "html_elements": true
+    },
     "MD046": { "style": "fenced" },
+    "MD048": { "style": "backtick" },
+    "MD049": { "style": "underscore" },
+    "MD050": { "style": "asterisk" },
+    "MD054": { "autolink": false },
+    "MD055": { "style": "leading_and_trailing" },
     "MD060": { "aligned_delimiter": true, "style": "aligned" },
 
     // region table-format
     // markdownlint-rule-table-format: https://github.com/swirle13/markdownlint-rule-table-format
-    "table-format": {
-      // "style": "aligned", // Default "aligned"
-      "aligned_delimiter": true
-      // "fix": true, // Default true
-      // "fixApplicator": true // Default true
-    },
+    "table-format": { "aligned_delimiter": true },
     // endregion table-format
 
     // region SemBr
     // (Semantic Line Breaks) https://codeberg.org/larriereguichet/sembr/src/branch/main/packages/markdownlint-rule-sembr
-    // SEMBR001 - Line starts with punctuation that belongs to the previous line
-    // Tags: whitespace, sembr
-    // A line must not start with : ; ! ? » , or ). That punctuation closes the previous line and belongs at its end.
-    "SEMBR001": true,
+    "SEMBR001": {},
 
     // SEMBR002 - Ordinary space where French typography requires a non-breaking one
-    // Tags: whitespace, sembr
-    // Fixable: violations can be fixed by tooling
-    "SEMBR002": true,
+    "SEMBR002": false,
 
     // SEMBR003 - Semantic line break style
-    // Tags: sembr
-    // Fixable: violations can be fixed by tooling
-    // Parameters:
-    //   - style:          the break style to enforce (string, default: one-sentence-per-line)
-    //   - abbreviations:  full stops that do not end a sentence (string[], default [])
-    //   - short_sentence: the longest sentence that may share a line, in columns (number, no default). Only semantic-breaks-only reads it.
     "SEMBR003": {
-      "style": "one-sentence-per-line",
-      "abbreviations": [],
-      "short_sentence": 58 // Only semantic-breaks-only reads it.
+      "style": "semantic-breaks-only",
+      "short_sentence": 40,
+      "abbreviations": ["fig.", "tab.", "ex."]
     },
 
     // SEMBR004 - A code span is split across lines
-    // Tags: code, sembr
-    // Fixable: no.
-    // A code span broken across two lines still renders correctly.
-    // But a search for the identifier no longer finds it in the source.
     "SEMBR004": false,
 
     // SEMBR005 - A line ends on a function word, so the break fell mid-clause
-    // Tag: sembr-measure
-    // Fixable: no. Moving a break is a reflow; use sembr-format
-    // Parameters:
-    //   - function_words: words a clause never ends on, added to the built-in English and French list (string[], default [])
-    "SEMBR005": false
+    "SEMBR005": { "function_words": [] }
     // endregion SemBr
   },
 
   // region Settings
-  // Include a custom rule package
   "customRules": [
     "markdownlint-rule-table-format",
     "markdownlint-rule-sembr"
   ],
-
+  // Great tool https://jsonprism.com/
+  // "frontMatter": "(^---(?:\\r\\n|\\r|\\n)[\\s\\S]*?---)([\\r\\n|\\r|\\n]+)",
   "gitignore": true,
   "globs": ["**/*.md"],
-
-  // Define glob expressions to ignore
   "ignores": [
+    ".agents",
+    ".aws/",
+    ".codex/",
     ".devtools-oxc/",
-    "**/.git",
-    "**/bower_components",
-    "**/node_modules",
-    "**/vendor",
+    ".git/",
+    ".obsidian/plugins/",
+    ".vite-hooks",
+    ".vitepress/cache",
+    ".vitepress/dist",
+    ".vscode",
+    "data",
+    "LICENSE-CC-BY-SA",
     "LICENSE",
-    "output/"
+    "node_modules/"
   ],
-
-  // "modulePaths": [],
   "noBanner": true,
-  "noInlineConfig": false
-  // "outputFormatters": [
-  //   [
-  //     "markdownlint-cli2-formatter-template",
-  //     {
-  //       "template": "::${errorSeverity:${errorSeverity}}${errorSeverity!error} file=${fileName},line=${lineNumber},${columnNumber:col=${columnNumber},}title=${ruleName}::${ruleDescription}"
-  //     }
-  //   ]
-  // ]
+  "noInlineConfig": false,
+  "showFound": true
   // endregion Settings
 }

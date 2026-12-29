@@ -1,46 +1,27 @@
-.Trash/
-.trash/
-.DS_Store
+# Obsidian Ordered
+.obsidian/
+!.obsidian/appearance.json
+!.obsidian/hotkeys.json
+!.obsidian/snippets/*.css
 
-# IDE related
-
-.idea
-
-# Obsidian
-
-**/.obsidian/*
-!**/.obsidian/workspace*
-!**/.obsidian/graph*
-!**/.obsidian/snippets/
-
-# Temporary files
-
-.temp
-
-# Nuxt
-
-.nuxt
-
-# Node.js
-
-node_modules/
-.npmrc
+# Vault
+.qmd/
+.shardmind/
+thinking/session-logs/
 
 # VitePress
+.vitepress/cache
+.vitepress/dist
+.vitepress/components.d.ts
 
-**/.vitepress/dist
-**/.vitepress/docsMetadata.json
-**/.vitepress/cache/
-
-# Generated files
-
-components.d.ts
-
-# Local env files
-
+# Rest, order not important
+.devtools-oxc/
+.npmrc
+.nuxt
+.temp
+.trash/
+.Trash/
 *.local
-
-# Logs
-
 *.log
-.devtools-oxc
+node_modules/
+

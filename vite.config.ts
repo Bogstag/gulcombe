@@ -4,9 +4,11 @@ import { join } from "node:path";
 import { presetVite } from "@nolebase/integrations/vitepress/vite";
 import UnoCSS from "unocss/vite";
 import Components from "unplugin-vue-components/vite";
+import Inspect from "vite-plugin-inspect";
+import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig } from "vite-plus";
 
-import metadata from "./.vitepress/_data/meta";
+import metadata from "./data/meta";
 
 const gulcombe = presetVite({
   gitChangelog: {
@@ -16,20 +18,14 @@ const gulcombe = presetVite({
         repoURL: () => metadata.githubRepoLink,
       },
       markdownSection: {
-        excludes: [
-          join("zh-CN", "toc.md"),
-          join("zh-CN", "index.md"),
-        ],
+        excludes: [join("toc.md"), join("index.md")],
       },
     },
   },
   pageProperties: {
     options: {
       markdownSection: {
-        excludes: [
-          join("zh-CN", "toc.md"),
-          join("zh-CN", "index.md"),
-        ],
+        excludes: [join("toc.md"), join("index.md")],
       },
     },
   },
@@ -43,20 +39,21 @@ export default defineConfig({
   defaultPackage: "./.vitepress",
   devtools: {
     apply: "serve",
-    builtinDevTools: {
-      integrations: { oxc: true },
-      terminals: false,
+    builtinDevTools: true,
+    dockPreferences: {
+      defaultMode: "float",
+      defaultPosition: "right",
     },
+    embeddedVisibility: "normal",
   },
   fmt: {
     ignorePatterns: [
-      // Markdown formatting is handled by markdownlint-cli2.
-      // "*.md",
-      // "*.markdown",
-      // TOML - formatting is handled by Tombi.
-      // "*.toml",
+      ".devtools-oxc/",
+      ".vite-hooks/",
+      ".vitepress/cache/",
+      ".vitepress/dist/",
       "coverage/**",
-      "dist/**",
+      "node_modules/",
       "test/snapshots/**",
       "vendor/**",
     ],
@@ -121,7 +118,6 @@ export default defineConfig({
     },
     overrides: [],
     plugins: [
-      "eslint",
       "import",
       "jsdoc",
       "node",
@@ -133,10 +129,22 @@ export default defineConfig({
     rules: {
       "capitalized-comments": ["off"],
       "func-style": ["error", "declaration"],
+      "import/no-cycle": ["error", { maxDepth: 3 }],
       "import/no-relative-parent-imports": "allow",
+      "import/no-unassigned-import": [
+        "error",
+        { allow: ["**/*.css"] },
+      ],
       "new-cap": [
         "error",
-        { capIsNewExceptions: ["Inspect", "Components", "UnoCSS"] },
+        {
+          capIsNewExceptions: [
+            "Inspect",
+            "Components",
+            "UnoCSS",
+            "BiDirectionalLinks",
+          ],
+        },
       ],
       "no-async-await": "allow",
       "no-console": ["warn", { allow: ["info", "error"] }],
@@ -185,6 +193,7 @@ export default defineConfig({
 
       // Imported rules
       "vite-plus/prefer-vite-plus-imports": "error",
+      "vite-plus/vitest-matcher-types": "error",
     },
   },
   optimizeDeps: {
@@ -193,6 +202,7 @@ export default defineConfig({
   },
   pack: {},
   plugins: [
+    Inspect(),
     Components({
       dirs: ".vitepress/theme/components",
       dts: ".vitepress/components.d.ts",
@@ -201,6 +211,7 @@ export default defineConfig({
     UnoCSS(),
     gulcombe,
     ...gulcombe.plugins(),
+    vueDevTools(),
   ],
   preview: {},
   run: {
@@ -221,8 +232,8 @@ export default defineConfig({
     },
   },
   server: {},
-  staged: {
-    '*': 'vp check --fix',
-  },
+  // This dependency ships raw Vue components that Node cannot load directly.
+  ssr: { noExternal: ["@unlazy/vue"] },
+  staged: { "*": "vp check --fix" },
   test: {},
 });

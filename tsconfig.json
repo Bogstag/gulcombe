@@ -1,28 +1,61 @@
 {
+  "$schema": "https://www.schemastore.org/tsconfig",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "lib": ["DOM", "ESNext"],
-    "module": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "preserve",
     "moduleResolution": "Bundler",
+    "noEmit": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
     "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "removeComments": false,
     "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true,
     "skipLibCheck": true,
     "strict": true,
     "strictNullChecks": true,
-    "target": "ESNext",
-    "types": ["vite/client"]
+    "target": "esnext",
+    "types": [
+      "node",
+      "vite/client",
+      "./env.d.ts",
+      "./.vitepress/components.d.ts"
+    ],
+    "verbatimModuleSyntax": true
   },
+  "exclude": ["node_modules"],
+  "extends": [
+    "@tsconfig/node26/tsconfig.json",
+    "@tsconfig/node-ts/tsconfig.json",
+    "@vue/tsconfig/tsconfig.json"
+  ],
   "include": [
     ".vitepress/**/*.ts",
-    ".vitepress/**/*.tsx",
+    ".vitepress/**/*.mts",
     ".vitepress/**/*.vue",
     "*.d.ts",
     "**/*.d.ts",
     "**/*.ts",
-    "**/*.tsx",
+    "**/*.mts",
     "**/*.vue"
+  ],
+  "vueCompilerOptions": { "vitePressExtensions": [".md"] },
+  "contentMappers": [
+    // {
+    //   "package": "@vue/content-mapper",
+    //   "extensions": [".vue"],
+    //   "options": {}
+    // },
+    // {
+    //   "package": "@vue/content-mapper",
+    //   "extensions": [".vue.md"],
+    //   "options": { "format": "vitepress" }
+    // }
   ]
 }

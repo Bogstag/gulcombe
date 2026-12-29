@@ -2,12 +2,12 @@ import {
   defineConfig,
   presetAttributify,
   presetIcons,
-  presetUno,
+  presetWind4,
 } from "unocss";
 
 export default defineConfig({
   presets: [
-    presetUno({ dark: "class" }),
+    presetWind4({ dark: "class" }),
     presetAttributify(),
     presetIcons({
       extraProperties: {
@@ -16,7 +16,8 @@ export default defineConfig({
         "vertical-align": "middle",
       },
       prefix: "i-",
-      scale: 1.2, // size: 1.2 rem
+      // size: 1.2 rem
+      scale: 1.2,
       warn: true,
     }),
   ],

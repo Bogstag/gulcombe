@@ -1,12 +1,18 @@
-// Vue SFC module declaration
 declare module "*.vue" {
   import type { DefineComponent } from "vue";
   const component: DefineComponent<object, object, unknown>;
   export default component;
 }
 
-// CSS module declarations
-declare module "*.css" {}
+declare module "*.css" {
+  const content: CSSStyleSheet;
+  export default content;
+}
+
+declare module "*.md" {
+  const content: string;
+  export default content;
+}
 
 declare module "*.svg" {
   const src: string;
