@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="-512 -512 1024 1024">
+<title>gûlcombë — The Keeper - mask-icon</title>
+<circle r="508" fill="#000"/>
+<path transform="translate(0 -300) scale(3.3)" fill="#fff" d="M0 -40Q3 -5 26 0Q3 5 0 40Q-3 5 -26 0Q-3 -5 0 -40"/><g transform="translate(0 20) scale(1.09)"><path fill="#fff" d="M0 310Q133 188 343 174L395 -39L383 186Q146 227 0 368Z"/>
+<path fill="#fff" d="M0 268Q80 170 53 60Q32 -80 182 -115Q297 -136 399 -225Q324 -54 344 138Q133 166 0 289Z"/>
+<path fill="#000" d="M32 201Q91 76 72 30Q52 -68 170 -91Q306 -117 350 -160Q310 -80 297 0Q282 108 171 105Q94 109 32 201"/>
+<path fill="#fff" d="M92 0Q180 -11 271 -69Q253 91 154 71Q102 63 92 0"/>
+<circle cx="179" cy="19" r="32" fill="#000"/>
+<g transform="scale(-1 1)"><path fill="#fff" d="M0 310Q133 188 343 174L395 -39L383 186Q146 227 0 368Z"/>
+<path fill="#fff" d="M0 268Q80 170 53 60Q32 -80 182 -115Q297 -136 399 -225Q324 -54 344 138Q133 166 0 289Z"/>
+<path fill="#000" d="M32 201Q91 76 72 30Q52 -68 170 -91Q306 -117 350 -160Q310 -80 297 0Q282 108 171 105Q94 109 32 201"/>
+<path fill="#fff" d="M92 0Q180 -11 271 -69Q253 91 154 71Q102 63 92 0"/>
+<circle cx="179" cy="19" r="32" fill="#000"/>
+</g><path fill="#fff" d="M0 12Q18 47 49 67L0 188L-49 67Q-18 47 0 12"/></g></svg>
