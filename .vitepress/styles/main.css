@@ -1,0 +1,247 @@
+@import "kbd.css";
+@import url("../../.obsidian/snippets/tengwar.css");
+@import url("../../.obsidian/snippets/icons.css");
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent; /* Prevent click highlight color on touchscreens */
+}
+
+/* Refer to Vitest */
+/* fix height ~ 2 lines of text: 3 or more cards per row */
+.VPTeamMembersItem.small .profile .data .affiliation {
+  min-height: 3rem;
+}
+
+.VPTeamMembersItem.small .profile .data .desc {
+  min-height: 3rem;
+}
+
+/* fix height ~ 3 lines of text: 4 cards per row */
+@media (min-width: 1064px) and (max-width: 1143px) {
+  .VPTeamMembersItem.small .profile .data .affiliation {
+    min-height: 4rem;
+  }
+
+  .VPTeamMembersItem.small .profile .data .desc {
+    min-height: 4rem;
+  }
+}
+
+/* fix height ~ 3 lines of text: 3 cards per row */
+@media (min-width: 815px) and (max-width: 875px) {
+  .VPTeamMembersItem.small .profile .data .affiliation {
+    min-height: 4rem;
+  }
+
+  .VPTeamMembersItem.small .profile .data .desc {
+    min-height: 4rem;
+  }
+}
+
+/* fix height ~ 3 lines of text: 2 cards per row */
+@media (max-width: 612px) {
+  .VPTeamMembersItem.small .profile .data .affiliation {
+    min-height: 4rem;
+  }
+
+  .VPTeamMembersItem.small .profile .data .desc {
+    min-height: 4rem;
+  }
+}
+
+/* fix height: one card per row */
+@media (max-width: 568px) {
+  .VPTeamMembersItem.small .profile .data .affiliation {
+    min-height: unset;
+  }
+
+  .VPTeamMembersItem.small .profile .data .desc {
+    min-height: unset;
+  }
+}
+
+/* Override the `max-width` style applied to child elements within the `VPTeamMembers` component, which causes their width to deviate from that of the main content */
+.vp-doc .VPTeamMembers.small.count-2 .container,
+.vp-doc .VPTeamMembers.small.count-3 .container {
+  max-width: 1152px !important;
+}
+
+.VPTeamMembers.medium.count-2 .container {
+  max-width: unset;
+}
+
+.VPTeamMembers.small.count-2 .container {
+  max-width: unset;
+}
+
+/* Homepage title style */
+.VPHomeHero > .container > .main > h1 {
+  font-size: 5rem;
+  font-family: "TengwarAnnatarGlaemscrafuBold";
+  font-weight: bold;
+  font-style: normal;
+}
+
+.VPHero.has-image span.name:nth-child(1) {
+  line-height: 7rem;
+}
+
+/* Homepage subtitle style */
+.VPHomeHero > .container > .main > .text {
+  padding-top: 45px;
+  font-size: 4rem;
+}
+
+/* Homepage introduction styles */
+.VPHomeHero > .container > .main > .tagline {
+  padding-top: 24px;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  /* Homepage title style */
+  .VPHomeHero > .container > .main > h1 {
+    font-size: 3.5rem;
+  }
+
+  /* Homepage subtitle style */
+  .VPHomeHero > .container > .main > .text {
+    padding-top: 30px;
+    font-size: 3rem;
+  }
+
+  /* Homepage introduction styles */
+  .VPHomeHero > .container > .main > .tagline {
+    padding-top: 20px;
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 640px) {
+  /* 首页标题样式 */
+  .VPHomeHero > .container > .main > h1 {
+    font-size: 2.5rem;
+  }
+
+  /* Homepage subtitle style */
+  .VPHomeHero > .container > .main > .text {
+    padding-top: 20px;
+    font-size: 2rem;
+  }
+
+  /* Homepage introduction styles */
+  .VPHomeHero > .container > .main > .tagline {
+    padding-top: 20px;
+  }
+}
+
+/* Transparency of the footer at the bottom of the homepage */
+.VPFooter {
+  opacity: 0.8;
+}
+
+/* Basic styling for the CC license link at the end of the main content */
+.footer-cc-link {
+  color: var(--vp-c-text-2);
+  transition: all 0.3s ease;
+  text-decoration: underline;
+  text-decoration-color: rgb(114, 114, 114);
+}
+
+/* Mouse hover style for the CC license link at the end of the main content */
+.footer-cc-link:hover {
+  color: var(--vp-c-text-1);
+}
+
+/* Mouse hover style for the CC license link at the end of the main content, for dark mode */
+.dark .footer-cc-link:hover {
+  color: var(--vp-c-text-1);
+}
+
+/* Adjust the spacing between the document footer and the end of the main content */
+.VPDoc .VPDocFooter {
+  margin-top: 32px;
+}
+
+/* Footnotes */
+.footnotes > .footnotes-list {
+  margin-top: 32px;
+  opacity: 0.9;
+  font-size: 12px;
+  /* Ensure that the return-link symbol ↩ in footnotes is not overridden by the body's emoji font (which would render it as ↩️) */
+  font-family: sans-serif;
+}
+
+.footnotes > .footnotes-list > .footnote-item > p {
+  line-height: 18px;
+}
+
+/* Override the h1 heading style in the main content */
+.vp-doc > div > h1 {
+  margin-bottom: 16px;
+}
+
+.vp-doc a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.vp-doc a:hover {
+  text-decoration: underline;
+}
+
+/**
+  GitHub Link button style
+*/
+
+.VPHero.VPHomeHero
+  .actions
+  a[href="https://github.com/Bogstag/gulcombe"] {
+  color: #616161;
+  border: 2px #616161 solid;
+  background-color: transparent;
+}
+
+.VPHero.VPHomeHero
+  .actions
+  a[href="https://github.com/Bogstag/gulcombe"]:hover {
+  color: white;
+  background-color: #4b4b4b;
+}
+
+.VPHero.VPHomeHero
+  .actions
+  a[href="https://github.com/Bogstag/gulcombe"]:active {
+  color: white;
+  background-color: #000;
+}
+
+/**
+  GitHub Link button style In dark mode
+*/
+
+.dark
+  .VPHero.VPHomeHero
+  .actions
+  a[href="https://github.com/Bogstag/gulcombe"] {
+  color: #a4a4a4;
+  border: 2px #a4a4a4 solid;
+  background-color: transparent;
+}
+
+.dark
+  .VPHero.VPHomeHero
+  .actions
+  a[href="https://github.com/Bogstag/gulcombe"]:hover {
+  color: white;
+  background-color: #252525;
+}
+
+.dark
+  .VPHero.VPHomeHero
+  .actions
+  a[href="https://github.com/Bogstag/gulcombe"]:active {
+  color: white;
+  background-color: #4b4b4b;
+}
