@@ -33,13 +33,13 @@ export default [
   ],
 
   ["meta", { content: metadata.siteName, property: "og:title" }],
-  // [
-  //   "meta",
-  //   {
-  //     content: `${metadata.targetDomain}/og.png`,
-  //     property: "og:image",
-  //   },
-  // ],
+  [
+    "meta",
+    {
+      content: `${metadata.targetDomain}/og-index.png`,
+      property: "og:image",
+    },
+  ],
   [
     "meta",
     { content: metadata.siteDescription, property: "og:description" },

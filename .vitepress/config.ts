@@ -3,7 +3,6 @@
 import { promises as fs, readFileSync } from "node:fs";
 
 import { presetMarkdownIt } from "@nolebase/integrations/vitepress/markdown-it";
-import { BiDirectionalLinks } from "@nolebase/markdown-it-bi-directional-links";
 import { transformHeadMeta } from "@nolebase/vitepress-plugin-meta";
 import { buildEndGenerateOpenGraphImages } from "@nolebase/vitepress-plugin-og-image/vitepress";
 import { calculateSidebar } from "@nolebase/vitepress-plugin-sidebar";
@@ -127,9 +126,6 @@ export default defineConfig({
   // The Nólëbase preset selects its page properties by exact language code.
   lang: "en",
   markdown: {
-    config: (md) => {
-      md.use(BiDirectionalLinks());
-    },
     languages: [
       "bat",
       "bsl",
@@ -166,6 +162,23 @@ export default defineConfig({
     math: true,
     preConfig: async (md) => {
       await gulcombe.install(md);
+      // Obsidian renders Base views locally. Nólëbase would append .md to the target.
+      md.inline.ruler.before(
+        "bi_directional_link_replace",
+        "obsidian_base",
+        (state) => {
+          const source = state.src.slice(state.pos, state.posMax);
+          const base =
+            /^!?\[\[[^\]\n#|]+\.base(?:[#|][^\]\n]*)?\]\]/iu.exec(
+              source,
+            );
+          if (!base) {
+            return false;
+          }
+          state.pos += base[0].length;
+          return true;
+        },
+      );
     },
     theme: { dark: "one-dark-pro", light: "github-light" },
   },

@@ -6,6 +6,8 @@ import {
 } from "unocss";
 
 export default defineConfig({
+  // Skip false attribute pairs in compiled Vue, preserving icon classes and bare icon attributes.
+  blocklist: [/^\[[^=]+~="i-/u, /^\[i-[^=]+~=/u],
   presets: [
     presetWind4({ dark: "class" }),
     presetAttributify(),

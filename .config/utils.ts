@@ -1,2 +1,3 @@
-export const getAvatarUrlByGithubName = (name: string) =>
-  `https://github.com/${name}.png`;
+export function getAvatarUrlByGithubName(name: string): string {
+  return `https://github.com/${name}.png`;
+}

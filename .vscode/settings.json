@@ -5,7 +5,7 @@
     ".obsidian/plugins/*.js",
     ".vite-hooks/",
     "package-lock.json",
-    "Gûlcombë/Tests/TODOs.md"
+    "Gûlcombë/Tests/TODO.md"
   ],
   "better-todo-tree.filtering.ignoreGitSubmodules": true,
   "better-todo-tree.general.exportPath": "${workspaceFolder}/TODO-%Y-%m.json",
