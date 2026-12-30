@@ -1,6 +1,8 @@
+---
+Result: In progress, Most situations i coverd and all in sync.
+Testing: Markdown Formatters
+---
 # The three formatters
-
-[[How to]]
 
 Currently there is three formatters that formats my notes.
 
@@ -17,7 +19,7 @@ This note is a reminder of how i can get them to do the same thing.
 I have synced the following settings.
 
 | Id    | markdownlint-cli2           | Obsidian linter                        | Sync |
-| ----- | --------------------------- | -------------------------------------- | ---- |
+|-------|-----------------------------|----------------------------------------|------|
 | MD001 | heading-increment           | header-increment                       | true |
 | MD003 | heading-style               |                                        |      |
 | MD004 | ul-style                    | unordered-list-style                   | true |

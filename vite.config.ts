@@ -1,8 +1,4 @@
 import { presetVite } from "@nolebase/integrations/vitepress/vite";
-import {
-  GitChangelog,
-  GitChangelogMarkdownSection,
-} from "@nolebase/vitepress-plugin-git-changelog/vite";
 import UnoCSS from "unocss/vite";
 import Components from "unplugin-vue-components/vite";
 import Inspect from "vite-plugin-inspect";
@@ -12,7 +8,16 @@ import { defineConfig } from "vite-plus";
 import metadata from "./.config/metadata";
 
 const gulcombe = presetVite({
-  gitChangelog: false,
+  gitChangelog: {
+    options: {
+      gitChangelog: {
+        mapAuthors: metadata.author,
+        maxGitLogCount: 200,
+        repoURL: metadata.githubRepoLink,
+      },
+      markdownSection: { sections: { disableContributors: true } },
+    },
+  },
   pageProperties: {
     options: {
       markdownSection: { excludes: ["toc.md", "index.md"] },
@@ -201,16 +206,6 @@ export default defineConfig({
     gulcombe,
     ...gulcombe.plugins(),
     vueDevTools(),
-    // oxlint-disable-next-line new-cap
-    GitChangelog({
-      mapAuthors: metadata.author,
-      maxGitLogCount: 200,
-      repoURL: metadata.githubRepoLink,
-    }),
-    // oxlint-disable-next-line new-cap
-    GitChangelogMarkdownSection({
-      sections: { disableContributors: true },
-    }),
   ],
   preview: {},
   resolve: { tsconfigPaths: true },

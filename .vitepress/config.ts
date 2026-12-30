@@ -1,7 +1,13 @@
+// The build renderer needs local font and logo bytes before the site is published.
+// oxlint-disable-next-line import/no-nodejs-modules
+import { promises as fs, readFileSync } from "node:fs";
+
 import { presetMarkdownIt } from "@nolebase/integrations/vitepress/markdown-it";
 import { BiDirectionalLinks } from "@nolebase/markdown-it-bi-directional-links";
 import { transformHeadMeta } from "@nolebase/vitepress-plugin-meta";
+import { buildEndGenerateOpenGraphImages } from "@nolebase/vitepress-plugin-og-image/vitepress";
 import { calculateSidebar } from "@nolebase/vitepress-plugin-sidebar";
+import sharp from "sharp";
 import { defineConfig } from "vitepress";
 
 import metadata from "../.config/metadata";
@@ -51,10 +57,75 @@ function searchContent(
   return [heading, tagsText, content].filter(Boolean).join("\n\n");
 }
 
+const nav = [
+  { link: "/", text: "Home" },
+  { link: "/Notes/", text: "Notes" },
+  { link: "/Catalog/", text: "Catalog" },
+  { link: "/Gûlcombë/", text: "Meta" },
+  { link: "/toc", text: "Updates" },
+];
+const sidebar = calculateSidebar([
+  { folderName: "Notes", separate: true },
+  { folderName: "Catalog", separate: true },
+  { folderName: "Gûlcombë", separate: true },
+]);
+
+const generateImages = buildEndGenerateOpenGraphImages({
+  baseUrl: metadata.targetDomain,
+  category: {
+    byCustomGetter: ({ normalizedSourceFilePath }) =>
+      nav.find(
+        ({ link }) =>
+          link !== "/" && normalizedSourceFilePath.startsWith(link),
+      )?.text ?? "Knowledge base",
+  },
+  svgFontBuffers: [
+    readFileSync(
+      new URL(
+        "../public/tengwar-annatar-glaemscrafu-bold.woff2",
+        import.meta.url,
+      ),
+    ),
+  ],
+  // Resvg requires raster data for external images. Render the homepage logo locally.
+  async svgImageUrlResolver(url) {
+    if (url !== "https://assets.invalid/logo.svg") {
+      throw new Error(`Unknown Open Graph asset: ${url}`);
+    }
+    const logoWidth = 840;
+    const logo = await fs.readFile(
+      new URL("../public/logo.svg", import.meta.url),
+    );
+    return sharp(logo).resize(logoWidth).png().toBuffer();
+  },
+  templateSvgPath: ".vitepress/og-template.svg",
+});
+
 export default defineConfig({
+  async buildEnd(config) {
+    // The generator only visits sidebar links. Include navigation pages in its
+    // input without adding them to the visible sidebar.
+    const { themeConfig } = config.site;
+    const originalSidebar = themeConfig.sidebar;
+    try {
+      if (Array.isArray(sidebar)) {
+        themeConfig.sidebar = [...nav, ...sidebar];
+      } else {
+        themeConfig.sidebar = [
+          ...nav,
+          ...Object.values(sidebar).flat(),
+        ];
+      }
+      await generateImages(config);
+    } finally {
+      themeConfig.sidebar = originalSidebar;
+    }
+  },
   description: metadata.siteDescription,
   head: headConfig,
   ignoreDeadLinks: true,
+  // The Nólëbase preset selects its page properties by exact language code.
+  lang: "en",
   markdown: {
     config: (md) => {
       md.use(BiDirectionalLinks());
@@ -108,13 +179,7 @@ export default defineConfig({
       copyright: metadata.copyright,
       message: metadata.message,
     },
-    nav: [
-      { link: "/", text: "Home" },
-      { link: "/Notes", text: "Notes" },
-      { link: "/Catalog", text: "Catalog" },
-      { link: "/Gûlcombë", text: "Meta" },
-      { link: "/toc", text: "Updates" },
-    ],
+    nav,
     outline: { label: "Page Outline", level: "deep" },
     search: {
       options: {
@@ -141,16 +206,20 @@ export default defineConfig({
       },
       provider: "local",
     },
-    sidebar: calculateSidebar([
-      { folderName: "Notes", separate: true },
-      { folderName: "Catalog", separate: true },
-      { folderName: "Gûlcombë", separate: true },
-    ]),
+    sidebar,
     socialLinks: [{ icon: "github", link: metadata.githubRepoLink }],
   },
   title: metadata.siteName,
   async transformHead(context) {
     let head = [...context.head];
+
+    // Nólëbase derives og:title from the page heading when one exists.
+    if (!context.pageData.title) {
+      head.push([
+        "meta",
+        { content: metadata.siteName, property: "og:title" },
+      ]);
+    }
 
     const returnedHead = await transformHeadMeta()(head, context);
     if (typeof returnedHead !== "undefined") {

@@ -1,4 +1,8 @@
-# TODOs
+---
+Result: Done, Success. Crafted a RegEx that meets alla our needs.
+Testing: TODO
+---
+# TODO
 
 On this page, todos is disabled in VSCode.
 Enable: better-todo-tree.filtering.excludeGlobs
@@ -42,6 +46,7 @@ Also HTML
 
 ### Obsidian Comment syntax
 
+```md
 %% BUG: Something %%
 %% FIXME: Something %%
 %% TODO: Something %%
@@ -52,6 +57,7 @@ Also HTML
 %% FIX: Something %%
 %% ERROR: Something %%
 %% PROBLEM: Something %%
+```
 
 ## TypeScript
 

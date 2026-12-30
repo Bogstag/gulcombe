@@ -11,6 +11,7 @@ import DefaultTheme from "vitepress/theme";
 import { h } from "vue";
 
 import "virtual:uno.css";
+import "@nolebase/vitepress-plugin-page-properties/client/style.css";
 import "../styles/main.css";
 import "../styles/vars.css";
 

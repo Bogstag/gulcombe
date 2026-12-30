@@ -24,4 +24,5 @@ thinking/session-logs/
 *.local
 *.log
 node_modules/
+.agents
 
