@@ -1,0 +1,62 @@
+filters:
+  and:
+    - '!file.path.containsAny("node_modules", "public")'
+    - file.ext == "md"
+formulas:
+  touched: file.mtime.format("YYYY-MM-DD HH:mm")
+  days_ago: (now() - file.mtime).days.round(0)
+  where: file.folder
+properties:
+  file.name:
+    displayName: Note
+  formula.touched:
+    displayName: Last Touched
+  formula.days_ago:
+    displayName: Days Ago
+  formula.where:
+    displayName: Folder
+  description:
+    displayName: Summary
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - file.path
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.path: 431
+  - type: table
+    name: Status
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - file.path
+  - type: table
+    name: No Icon
+    filters:
+      and:
+        - "!icon.isEmpty()"
+    order:
+      - file.name
+      - icon
+      - file.path
+  - type: table
+    name: Last 7 Days
+    filters:
+      and:
+        - file.mtime > now() - "7 days"
+    order:
+      - file.name
+      - formula.touched
+      - formula.where
+      - description
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 50

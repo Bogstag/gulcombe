@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("System/Templates")
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Template
+  description:
+    displayName: Purpose
+  file.mtime:
+    displayName: Last Modified
+views:
+  - type: table
+    name: All Templates
+    order:
+      - file.name
+      - description
+      - file.mtime
+      - file.ctime

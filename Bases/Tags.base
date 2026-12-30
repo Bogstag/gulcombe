@@ -1,0 +1,28 @@
+views:
+  - type: table
+    name: TaggedPages
+    filters:
+      and:
+        - "!file.tags.isEmpty()"
+        - file.ext == "md"
+    order:
+      - file.name
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: UnTaggedPages
+    filters:
+      and:
+        - file.tags.isEmpty()
+        - file.ext == "md"
+    order:
+      - file.name
+      - file.path
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.path: 1055
