@@ -1,7 +1,4 @@
-// oxlint-disable-next-line import/no-nodejs-modules
-import { join } from "node:path";
-
-import metadata from "@config/metadata";
+import metadata from "./.config/metadata";
 import { presetVite } from "@nolebase/integrations/vitepress/vite";
 import {
   GitChangelog,
@@ -13,22 +10,14 @@ import Inspect from "vite-plugin-inspect";
 import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig } from "vite-plus";
 
-// const gulcombe = presetVite({
-//   gitChangelog: {
-//     options: {
-//       markdownSection: {
-//         excludes: [join("toc.md"), join("index.md")],
-//       },
-//     },
-//   },
-//   pageProperties: {
-//     options: {
-//       markdownSection: {
-//         excludes: [join("toc.md"), join("index.md")],
-//       },
-//     },
-//   },
-// });
+const gulcombe = presetVite({
+  gitChangelog: false,
+  pageProperties: {
+    options: {
+      markdownSection: { excludes: ["toc.md", "index.md"] },
+    },
+  },
+});
 
 export default defineConfig({
   assetsInclude: ["*.ttf"],
@@ -208,8 +197,8 @@ export default defineConfig({
       include: [/\.vue$/u, /\.md$/u],
     }),
     UnoCSS(),
-    // gulcombe,
-    // ...gulcombe.plugins(),
+    gulcombe,
+    ...gulcombe.plugins(),
     vueDevTools(),
     // oxlint-disable-next-line new-cap
     GitChangelog({

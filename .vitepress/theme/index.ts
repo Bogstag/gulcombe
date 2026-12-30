@@ -1,14 +1,14 @@
 import type { Theme } from "vitepress";
+import type { VNode } from "vue";
 
+import AppContainer from "@components/AppContainer.vue";
+import DocFooter from "@components/DocFooter.vue";
+import HomePage from "@components/HomePage.vue";
+import Share from "@components/Share.vue";
 import { presetClient } from "@nolebase/integrations/vitepress/client";
 import { LayoutMode } from "@nolebase/vitepress-plugin-enhanced-readabilities";
 import DefaultTheme from "vitepress/theme";
 import { h } from "vue";
-
-import AppContainer from "./components/AppContainer.vue";
-import DocFooter from "./components/DocFooter.vue";
-import HomePage from "./components/HomePage.vue";
-import Share from "./components/Share.vue";
 
 import "virtual:uno.css";
 import "../styles/main.css";
@@ -31,18 +31,20 @@ const gulcombe = presetClient<{ tags: string[]; progress: number }>({
 const ExtendedTheme: Theme = {
   Layout: () => {
     const slots = gulcombe.enhanceLayout?.() ?? {};
+    function renderSlots(name: string): VNode[] {
+      return (slots[name] ?? []).map((slot) => slot());
+    }
 
     return h(DefaultTheme.Layout, null, {
       // https://vitepress.dev/guide/extending-default-theme#layout-slots
       "doc-footer-before": () => [h(DocFooter)],
-      "doc-top": () => [...slots["doc-top"].map((slot) => slot())],
+      "doc-top": () => renderSlots("doc-top"),
       "nav-bar-content-after": () => [
         h(Share),
-        ...slots["nav-bar-content-after"].map((slot) => slot()),
+        ...renderSlots("nav-bar-content-after"),
       ],
-      "nav-screen-content-after": () => [
-        ...slots["nav-screen-content-after"].map((slot) => slot()),
-      ],
+      "nav-screen-content-after": () =>
+        renderSlots("nav-screen-content-after"),
     });
   },
   async enhanceApp(ctx) {

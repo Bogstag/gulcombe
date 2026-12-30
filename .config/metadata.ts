@@ -27,7 +27,7 @@ interface Metadata {
   targetDomain: string;
 }
 
-export default {
+const metadata = {
   copyright:
     '<a class="footer-cc-link" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> © 2026-PRESENT Creator of Gûlcombë',
   creator: [
@@ -58,4 +58,5 @@ export default {
   targetDomain: "https://gulcombe.bogstag.se",
 } satisfies Metadata;
 
-export type { SocialEntry, Creator, Metadata };
+export default metadata;
+export type { Metadata };

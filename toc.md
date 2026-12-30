@@ -11,7 +11,7 @@ Sorting mode：`recent update`
 ---
 
 <script setup>
-import { data } from './data/toc.data'
+import { data } from './.vitepress/data/toc.data'
 </script>
 
 <NolebaseRecentUpdates :data="data" />

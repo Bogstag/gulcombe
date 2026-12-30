@@ -1,22 +1,41 @@
 {
   "editor.codeActionsOnSave": {
+    "source.fixAll.markdownlint": "explicit",
     "source.fixAll.oxc": "explicit",
     "source.format.oxc": "explicit"
   },
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
-  "editor.formatOnSaveMode": "file",
+  "editor.tabSize": 2,
+  "js/ts.contentMappers.enabled": false,
   "js/ts.experimental.useTsgo": true,
-  "js/ts.preferences.autoImportEntrypointDirectorySearch": true,
-  "js/ts.tsdk.path": "./node_modules/tsrs/tsdk",
+  "js/ts.tsdk.path": ".bin/tsrs",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "js/ts.updateImportsOnFileMove.enabled": "always",
   "markdown.editor.initialMode": "edit",
-  "markdown.updateLinksOnFileMove.enabled": "always",
+  "markdown.validate.enabled": true,
+  "markdown.validate.fileLinks.enabled": "warning",
+  "markdown.validate.ignoredLinks": ["/*.svg"],
+  "markdown.validate.referenceLinks.enabled": "ignore",
+  "markdown.validate.unusedLinkDefinitions.enabled": "warning",
+  "markdownlint.appliesTo": "workspaceFiles",
+  "markdownlint.run": "onSave",
   "npm.scriptRunner": "vp",
   "oxc.disableNestedConfig": true,
   "oxc.fixKind": "all",
   "oxc.fmt.disableNestedConfig": true,
-  "unocss.root": ["."],
-  "vitest.configSearchPatternExclude": "{**/node_modules/**,**/vendor/**,**/.*/**,**/*.d.ts,**/crates/vp_cli_snapshots/tests/cli_snapshots/**}"
+  "search.exclude": {
+    ".devtools-oxc/": true,
+    ".obsidian/plugins/**/*.js": true,
+    ".vitepress/cache/": true,
+    ".vitepress/dist/": true,
+    "node_modules/": true
+  },
+  "versionlens.npm.onSaveChanges": "VersionLens: VP Install",
+  "vite.autoStart": false,
+  "vite.buildCommand": "vpr docs:build",
+  "vite.devCommand": "vpr docs:dev",
+  "vite.showTerminal": true,
+  "vitest.configSearchPatternExclude": "{**/node_modules/**,**/vendor/**,**/.*/**,**/*.d.ts,**/crates/vp_cli_snapshots/tests/cli_snapshots/**}",
+  "vue.server.includeLanguages": ["vue", "markdown"]
 }

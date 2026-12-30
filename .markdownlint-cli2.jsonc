@@ -28,9 +28,7 @@
     "MD041": { "allow_preamble": true },
     // "MD041": { "allow_preamble": true, "front_matter_title": "" },
     "MD043": {
-      // List of headings
-      "headings": ["% [a-öA-Ö]{4,}", "*"],
-      // Match case of headings
+      "headings": ["% [a-öA-Ö]{3,}", "*"],
       "match_case": false
     },
     "MD044": {
@@ -59,27 +57,25 @@
     "MD060": { "aligned_delimiter": true, "style": "aligned" },
 
     // region table-format
-    // markdownlint-rule-table-format: https://github.com/swirle13/markdownlint-rule-table-format
+    // markdownlint-rule-table-format:
+    // https://github.com/swirle13/markdownlint-rule-table-format
     "table-format": { "aligned_delimiter": true },
     // endregion table-format
 
     // region SemBr
-    // (Semantic Line Breaks) https://codeberg.org/larriereguichet/sembr/src/branch/main/packages/markdownlint-rule-sembr
-    "SEMBR001": {},
-
+    // (Semantic Line Breaks)
+    // https://codeberg.org/larriereguichet/sembr/src/branch/main/packages/markdownlint-rule-sembr
+    "SEMBR001": true,
     // SEMBR002 - Ordinary space where French typography requires a non-breaking one
     "SEMBR002": false,
-
     // SEMBR003 - Semantic line break style
     "SEMBR003": {
       "style": "semantic-breaks-only",
       "short_sentence": 40,
       "abbreviations": ["fig.", "tab.", "ex."]
     },
-
     // SEMBR004 - A code span is split across lines
     "SEMBR004": false,
-
     // SEMBR005 - A line ends on a function word, so the break fell mid-clause
     "SEMBR005": { "function_words": [] }
     // endregion SemBr
