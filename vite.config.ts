@@ -1,39 +1,38 @@
 // oxlint-disable-next-line import/no-nodejs-modules
 import { join } from "node:path";
 
+import metadata from "@config/metadata";
 import { presetVite } from "@nolebase/integrations/vitepress/vite";
+import {
+  GitChangelog,
+  GitChangelogMarkdownSection,
+} from "@nolebase/vitepress-plugin-git-changelog/vite";
 import UnoCSS from "unocss/vite";
 import Components from "unplugin-vue-components/vite";
 import Inspect from "vite-plugin-inspect";
 import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig } from "vite-plus";
 
-import metadata from "./data/meta";
-
-const gulcombe = presetVite({
-  gitChangelog: {
-    options: {
-      gitChangelog: {
-        mapAuthors: metadata.creator,
-        repoURL: () => metadata.githubRepoLink,
-      },
-      markdownSection: {
-        excludes: [join("toc.md"), join("index.md")],
-      },
-    },
-  },
-  pageProperties: {
-    options: {
-      markdownSection: {
-        excludes: [join("toc.md"), join("index.md")],
-      },
-    },
-  },
-});
+// const gulcombe = presetVite({
+//   gitChangelog: {
+//     options: {
+//       markdownSection: {
+//         excludes: [join("toc.md"), join("index.md")],
+//       },
+//     },
+//   },
+//   pageProperties: {
+//     options: {
+//       markdownSection: {
+//         excludes: [join("toc.md"), join("index.md")],
+//       },
+//     },
+//   },
+// });
 
 export default defineConfig({
-  assetsInclude: ["**/*.mov"],
-  build: {},
+  assetsInclude: ["*.ttf"],
+  build: { target: "esnext" },
   check: {},
   create: {},
   defaultPackage: "./.vitepress",
@@ -52,10 +51,8 @@ export default defineConfig({
       ".vite-hooks/",
       ".vitepress/cache/",
       ".vitepress/dist/",
-      "coverage/**",
       "node_modules/",
       "test/snapshots/**",
-      "vendor/**",
     ],
     objectWrap: "collapse",
     overrides: [
@@ -82,6 +79,7 @@ export default defineConfig({
       ],
     },
     sortPackageJson: { sortScripts: true },
+    sortTailwindcss: true,
     trailingComma: "all",
   },
   lint: {
@@ -102,11 +100,12 @@ export default defineConfig({
       vue: true,
     },
     ignorePatterns: [
-      "*.min.js",
-      "coverage/**",
-      "dist/**",
+      ".devtools-oxc/",
+      ".vite-hooks/",
+      ".vitepress/cache/",
+      ".vitepress/dist/",
+      "node_modules/",
       "test/snapshots/**",
-      "vendor/**",
     ],
     jsPlugins: [
       { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
@@ -209,11 +208,21 @@ export default defineConfig({
       include: [/\.vue$/u, /\.md$/u],
     }),
     UnoCSS(),
-    gulcombe,
-    ...gulcombe.plugins(),
+    // gulcombe,
+    // ...gulcombe.plugins(),
     vueDevTools(),
+    // oxlint-disable-next-line new-cap
+    GitChangelog({
+      maxGitLogCount: 200,
+      repoURL: metadata.githubRepoLink,
+    }),
+    // oxlint-disable-next-line new-cap
+    GitChangelogMarkdownSection({
+      sections: { disableContributors: true },
+    }),
   ],
   preview: {},
+  resolve: { tsconfigPaths: true },
   run: {
     tasks: {
       "build:site": {
