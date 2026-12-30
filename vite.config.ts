@@ -1,4 +1,3 @@
-import metadata from "./.config/metadata";
 import { presetVite } from "@nolebase/integrations/vitepress/vite";
 import {
   GitChangelog,
@@ -9,6 +8,8 @@ import Components from "unplugin-vue-components/vite";
 import Inspect from "vite-plugin-inspect";
 import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig } from "vite-plus";
+
+import metadata from "./.config/metadata";
 
 const gulcombe = presetVite({
   gitChangelog: false,
@@ -202,6 +203,7 @@ export default defineConfig({
     vueDevTools(),
     // oxlint-disable-next-line new-cap
     GitChangelog({
+      mapAuthors: metadata.author,
       maxGitLogCount: 200,
       repoURL: metadata.githubRepoLink,
     }),

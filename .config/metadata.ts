@@ -1,22 +1,26 @@
+import type { Contributor } from "@nolebase/vitepress-plugin-git-changelog/client";
+import type { Author } from "@nolebase/vitepress-plugin-git-changelog/vite";
+
 interface SocialEntry {
-  type: "github" | "twitter" | "email";
   icon: string;
   link: string;
+  type: "github" | "twitter" | "email";
 }
 
 interface Creator {
   avatar: string;
-  name: string;
-  username?: string;
-  title?: string;
-  org?: string;
   desc?: string;
-  links?: SocialEntry[];
-  nameAliases?: string[];
   emailAliases?: string[];
+  links?: SocialEntry[];
+  name: string;
+  nameAliases?: string[];
+  org?: string;
+  title?: string;
+  username?: string;
 }
 
 interface Metadata {
+  author: Author[];
   copyright: string;
   creator: Creator[];
   githubRepoLink: string;
@@ -27,27 +31,40 @@ interface Metadata {
   targetDomain: string;
 }
 
+const creator = {
+  avatar:
+    "https://avatars.githubusercontent.com/u/8104765?v=4&size=64",
+  desc: "Developer specializing in infrastructure maintenance, data analysis, backend development, and DevOps.",
+  emailAliases: ["8104765+Bogstag@users.noreply.github.com"],
+  links: [
+    {
+      icon: "github",
+      link: "https://github.com/Bogstag/",
+      type: "github",
+    },
+  ],
+  name: "Bogstag",
+  nameAliases: ["Bogge"],
+  org: "Gûlcombê's disciples",
+  title: "Creator of Gûlcombë",
+  username: "Bogstag",
+} satisfies Creator;
+
+const contributor = [
+  {
+    avatar: creator.avatar,
+    links: creator.links,
+    mapByEmailAliases: ["creator.emailAliases"],
+    name: creator.name,
+    username: creator.username,
+  } as Contributor,
+];
+
 const metadata = {
+  author: contributor,
   copyright:
     '<a class="footer-cc-link" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> © 2026-PRESENT Creator of Gûlcombë',
-  creator: [
-    {
-      avatar:
-        "https://avatars.githubusercontent.com/u/8104765?v=4&size=64",
-      desc: "Developer specializing in infrastructure maintenance, data analysis, backend development, and DevOps.",
-      emailAliases: ["8104765+Bogstag@users.noreply.github.com"],
-      links: [
-        {
-          icon: "github",
-          link: "https://github.com/Bogstag/",
-          type: "github",
-        },
-      ],
-      name: "Bogstag",
-      title: "Creator of Gûlcombë",
-      username: "Bogstag",
-    } satisfies Creator,
-  ],
+  creator: [creator],
   githubRepoLink: "https://github.com/Bogstag/gulcombe",
   message:
     'Written with <span style="color: #e25555;">&#9829;</span> and insanity',

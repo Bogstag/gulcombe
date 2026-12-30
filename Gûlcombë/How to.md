@@ -1,9 +1,5 @@
 # How to
 
-Test [[Obsidian Plugins]]
-
-## TOC
-
 [[toc]]
 
 ## Elven letters

@@ -1,4 +1,43 @@
 {
+  "better-todo-tree.filtering.excludeGlobs": [
+    "node_modules/",
+    ".devtools-oxc/",
+    ".obsidian/plugins/*.js",
+    ".vite-hooks/",
+    "package-lock.json",
+    "Gûlcombë/Tests/TODOs.md"
+  ],
+  "better-todo-tree.filtering.ignoreGitSubmodules": true,
+  "better-todo-tree.general.exportPath": "${workspaceFolder}/TODO-%Y-%m.json",
+  "better-todo-tree.general.periodicRefreshInterval": 180,
+  "better-todo-tree.general.schemes": ["file"],
+  "better-todo-tree.general.showActivityBarBadge": true,
+  "better-todo-tree.general.showIconsInsteadOfTagsInStatusBar": true,
+  "better-todo-tree.general.statusBar": "total",
+  "better-todo-tree.general.tagGroups": {
+    "BUG": ["BUG", "ERROR", "PROBLEM"],
+    "FIXME": ["FIXME", "FIXIT", "FIX"],
+    "TODO": ["TODO", "TODOs", "LOOKUP", "CHANGE"]
+  },
+  "better-todo-tree.general.tags": [
+    "BUG",
+    "FIXME",
+    "TODO",
+    "TODOs",
+    "LOOKUP",
+    "CHANGE",
+    "FIXIT",
+    "FIX",
+    "ERROR",
+    "PROBLEM"
+  ],
+  "better-todo-tree.highlights.highlightDelay": 1000,
+  "better-todo-tree.regex.regex": "(^|//|//-|REM|%%|#|<!--|/\\*|-)\\s($TAGS):",
+  "better-todo-tree.regex.subTagRegex": "%%|\\*/|-->",
+  "better-todo-tree.tree.buttons.export": true,
+  "better-todo-tree.tree.buttons.scanMode": true,
+  "better-todo-tree.tree.expanded": true,
+  "better-todo-tree.tree.groupedByTag": true,
   "editor.codeActionsOnSave": {
     "source.fixAll.markdownlint": "explicit",
     "source.fixAll.oxc": "explicit",

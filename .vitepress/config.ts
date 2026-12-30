@@ -1,5 +1,5 @@
 import { presetMarkdownIt } from "@nolebase/integrations/vitepress/markdown-it";
-// import { BiDirectionalLinks } from "@nolebase/markdown-it-bi-directional-links";
+import { BiDirectionalLinks } from "@nolebase/markdown-it-bi-directional-links";
 import { transformHeadMeta } from "@nolebase/vitepress-plugin-meta";
 import { calculateSidebar } from "@nolebase/vitepress-plugin-sidebar";
 import { defineConfig } from "vitepress";
@@ -7,27 +7,7 @@ import { defineConfig } from "vitepress";
 import metadata from "../.config/metadata";
 import headConfig from "./headConfig";
 
-const gulcombe = presetMarkdownIt({
-  bidirectionalLinks: {
-    options: {
-      excludesPatterns: ["_*", ".*", "node_modules/"],
-      // "*.acc", "*.apng", *.avif", "*.bmp", "*.flac", "*.gif", "*.jfif", "*.mkv", "*.mov", "*.mp3", "*.mp4", "*.ogg", "*.opus", "*.pjp", "*.pjpeg", "*.tiff", "*.wav", "*.xbm"
-      includesPatterns: [
-        "*.base",
-        "*.ico",
-        "*.jpeg",
-        "*.jpg",
-        "*.md",
-        "*.png",
-        "*.svg",
-        "*.webm",
-        "*.webp",
-      ],
-      noNoMatchedFileWarning: true,
-    },
-  },
-  unlazyImages: { options: { imgElementTag: "NolebaseUnlazyImg" } },
-});
+const gulcombe = presetMarkdownIt();
 
 function searchTagText(tags: unknown): string {
   if (!Array.isArray(tags)) {
@@ -76,6 +56,9 @@ export default defineConfig({
   head: headConfig,
   ignoreDeadLinks: true,
   markdown: {
+    config: (md) => {
+      md.use(BiDirectionalLinks());
+    },
     languages: [
       "bat",
       "bsl",
@@ -179,6 +162,7 @@ export default defineConfig({
   vue: {
     template: {
       transformAssetUrls: {
+        // NolebaseEnhancedImg: ["src"],
         NolebaseUnlazyImg: ["src"],
         image: ["xlink:href", "href"],
         img: ["src"],

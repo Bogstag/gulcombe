@@ -36,13 +36,11 @@
         "CLI",
         "CUDA",
         "GeForce",
-        "GitHub",
         "JavaScript",
         "PowerShell",
         "TUI",
         "TypeScript",
         "UI",
-        "VitePress",
         "VSCode"
       ],
       "code_blocks": true,

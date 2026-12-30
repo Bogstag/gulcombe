@@ -1,51 +1,23 @@
-# The three formaters
+# The three formatters
 
 [[How to]]
 
-Currently there is three formaters that formats my notes.
+Currently there is three formatters that formats my notes.
 
 - Obsidian Linter (Plugin)
 - MarkdownLint-cli2 (VS Code Extension)
 - The Oxidation Compiler
 
-The two first is the active formaters and depending on where i am when writing my notes it get formated by these two tools.
+The two first is the active formatters and depending on where i am when writing my notes it get formatted by these two tools.
 
 This note is a reminder of how i can get them to do the same thing.
 
 ## Rules to follow
 
-### MD001 - Heading levels should only increment by one level at a time
-
-Heading levels should only increment by one level at a time.
-
-- Obsidian
-  - header-increment: true, start-at-h2: false
-- MarkdownLint
-  - MD001 on as default
-
-### MD022 - Headings should be surrounded by blank lines
-
-- Obsidian
-  - "heading-blank-lines":
-    - "bottom": true
-    - "empty-line-after-yaml": true
-- MarkdownLint
-  - "include_front_matter": true,
-
-### MD041 - First line in a file should be a top-level heading
-
-- Obsidian
-  - "file-name-heading": enabled
-    - Also inserts heading if missing.
-- MarkdownLint
-  - "allow_preamble": true
-
-## Settings sync
-
 I have synced the following settings.
 
 | Id    | markdownlint-cli2           | Obsidian linter                        | Sync |
-|-------|-----------------------------|----------------------------------------|------|
+| ----- | --------------------------- | -------------------------------------- | ---- |
 | MD001 | heading-increment           | header-increment                       | true |
 | MD003 | heading-style               |                                        |      |
 | MD004 | ul-style                    | unordered-list-style                   | true |

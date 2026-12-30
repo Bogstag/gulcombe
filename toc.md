@@ -3,7 +3,6 @@ nolebase:
   gitChangelog: false
   pageProperties: false
 ---
-
 # Directory
 
 Sorting mode：`recent update`
