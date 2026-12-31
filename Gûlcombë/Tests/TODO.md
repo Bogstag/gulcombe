@@ -2,10 +2,10 @@
 Result: Done, Success. Crafted a RegEx that meets alla our needs.
 Testing: TODO
 ---
+
 # TODO
 
-On this page, todos is disabled in VSCode.
-Enable: better-todo-tree.filtering.excludeGlobs
+On this page, todos is disabled in VSCode. Enable: better-todo-tree.filtering.excludeGlobs
 
 ## Obsidian
 
@@ -47,16 +47,7 @@ Also HTML
 ### Obsidian Comment syntax
 
 ```md
-%% BUG: Something %%
-%% FIXME: Something %%
-%% TODO: Something %%
-%% TODOs: Something %%
-%% LOOKUP: Something %%
-%% CHANGE: Something %%
-%% FIXIT: Something %%
-%% FIX: Something %%
-%% ERROR: Something %%
-%% PROBLEM: Something %%
+%% BUG: Something %% %% FIXME: Something %% %% TODO: Something %% %% TODOs: Something %% %% LOOKUP: Something %% %% CHANGE: Something %% %% FIXIT: Something %% %% FIX: Something %% %% ERROR: Something %% %% PROBLEM: Something %%
 ```
 
 ## TypeScript

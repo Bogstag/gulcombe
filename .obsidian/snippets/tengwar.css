@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "TengwarAnnatarGlaemscrafu";
+  src:
+    local("Tengwar Annatar Glaemscrafu"),
+    url("/tengwar-annatar-glaemscrafu.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TengwarAnnatarGlaemscrafuBold";
+  src:
+    local("Tengwar Annatar Glaemscrafu Bold"),
+    url("/tengwar-annatar-glaemscrafu-bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+div.tengBold {
+  font-family: "TengwarAnnatarGlaemscrafuBold";
+  font-weight: bold;
+  font-style: normal;
+  font-size: 52px;
+}
+
+div.teng {
+  font-family: "TengwarAnnatarGlaemscrafu";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 52px;
+}
+
+.goldGradient {
+  background: -webkit-linear-gradient(#f8c071, #fff4c0, #d69350);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nightGradient {
+  background: -webkit-linear-gradient(#184451, #0b2031, #080f21);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.jadeGradient {
+  background: -webkit-linear-gradient(#afffee, #4ccebf, #156582);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

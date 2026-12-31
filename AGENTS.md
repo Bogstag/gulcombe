@@ -42,7 +42,10 @@ Concise but detailed reference for contributors working across the `Gulcombe` re
 
 ### Styling & Components
 
-- Prefer Vue v-bind class arrays for readability when working with UnoCSS & tailwindcss, do: `:class="['px-2 py-1','flex items-center','bg-white/50 dark:bg-black/50']"`, don't do `class="px-2 py-1 flex items-center bg-white/50 dark:bg-black/50"`, don't do `px="2" py="1" flex="~ items-center" bg="white/50 dark:black/50"`; avoid long inline `class=""`. Refactor legacy when you touch it.
+- Prefer Vue v-bind class arrays for readability when working with UnoCSS & tailwindcss, do: `:class="['px-2 py-1','flex items-center','bg-white/50 dark:bg-black/50']"`,
+  don't do `class="px-2 py-1 flex items-center bg-white/50 dark:bg-black/50"`, don't do `px="2" py="1" flex="~ items-center" bg="white/50 dark:black/50"`;
+  avoid long inline `class=""`.
+  Refactor legacy when you touch it.
 - Use/extend UnoCSS shortcuts/rules in `uno.config.ts`; add new shortcuts/rules/plugins there when standardizing styles. Prefer UnoCSS over Tailwind.
 - Use Iconify icon sets; avoid bespoke SVGs.
 
@@ -55,7 +58,9 @@ Concise but detailed reference for contributors working across the `Gulcombe` re
 - Grow component/e2e coverage progressively (Vitest browser env where possible). Use `expect` and assert mock calls/params.
 - When writing tests, prefer line-by-line `expect` or assertion statements.
 - Avoid writing tests for impossible runtime states, such as `expect` against constants that never change, or asserting object mutations that can only happen inside the same Vitest case setup.
-- Avoid mocking `globalThis` or built-in modules by directly using `Object.defineProperty(...)`. If needed, use `node:worker_threads` to load another worker and simulate that situation, or build a mini CLI to reproduce and verify behavior. For DOM and Web Platform APIs, prefer Vitest browser mode instead of hard-mocking platform internals. If tests already use those patterns, progressively refactor them.
+- Avoid mocking `globalThis` or built-in modules by directly using `Object.defineProperty(...)`.
+  If needed, use `node:worker_threads` to load another worker and simulate that situation, or build a mini CLI to reproduce and verify behavior.
+  For DOM and Web Platform APIs, prefer Vitest browser mode instead of hard-mocking platform internals. If tests already use those patterns, progressively refactor them.
 
 ### TypeScript / IPC / Tools
 
@@ -83,7 +88,7 @@ Concise but detailed reference for contributors working across the `Gulcombe` re
   - "TODO": ["TODO", "TODOs", "LOOKUP", "CHANGE"] for things that can be done later and is not a emergency.
   - "FIXME": ["FIXME", "FIXIT", "FIX"] for non critical errors or problems or then a soultuions is clear.
   - "BUG": ["BUG", "ERROR", "PROBLEM"] for more serious errors or problems or when a solutions is not apparent.
-  - You can set markers anywhere but if possible set them in a comment or someplace hidden from users. This are examples that works with the current configuraton:
+  - You can set markers anywhere but if possible set them in a comment or someplace hidden from users. This are examples that works with the current configuration:
     - `<!-- Marker: Description -->`, HTML Comment, Markdown
     - `//- Marker: Description`, PUG Comment
     - `REM Marker: Description`, BAT Comment
@@ -97,7 +102,8 @@ Concise but detailed reference for contributors working across the `Gulcombe` re
 
 - Maintain structured `README.md` documentation for each `packages/` and `apps/` entry, covering what it does, how to use it, when to use it, and when not to use it.
 - Use Conventional Commits for commit messages (e.g., `feat: add runner reconnect backoff`).
-- For new feature requirements or requirement-related tasks involving `node:*` built-in modules, DOM operations, Vue composables, Vite plugins, or GitHub Actions workflows, always do deep research for suitable existing libraries or open source modules first. Before choosing any library, always ask the user to choose and help judge which option is right.
+- For new feature requirements or requirement-related tasks involving `node:*` built-in modules, DOM operations, Vue composables, Vite plugins, or GitHub Actions workflows, always do deep research for suitable existing libraries or open source modules first.
+  Before choosing any library, always ask the user to choose and help judge which option is right.
 - Never choose generalized utility libraries on your own (for example, `es-toolkit`, utilities from `GitHub.com/unjs`, or tiny tools from `GitHub.com/tinylib`) without explicit user confirmation. If the user is working spec-driven, list candidate choices in a clear and concise Markdown comparison table.
 - Before planning or writing new utilities/functions, always search for existing internal implementations first. If the logic could become shared utilities, proactively propose that shared approach to users and developers.
 

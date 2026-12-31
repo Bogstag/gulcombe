@@ -5,7 +5,6 @@ Result: Dont work in Obsidian, but works in VitePress
 
 # TOC
 
-
 [[toc]]
 
 ## H2

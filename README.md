@@ -25,7 +25,7 @@ The code in this repository is released under the [MIT License][mit]
 
 The documents, images, and referenced resources in this repository, except those in the `Notes/📃 Archives` directory, are published under the [CC BY-SA 4.0][cc-by-sa] license.
 
-[mit]: https://opensource.org/licenses/MIT
-[cc-by-sa]: http://creativecommons.org/licenses/by-sa/4.0/
-
 ### Written with ♥ and insanity
+
+[cc-by-sa]: http://creativecommons.org/licenses/by-sa/4.0/
+[mit]: https://opensource.org/licenses/MIT

@@ -14,16 +14,15 @@ Prefix: `i-`
 - xl:text-xl: <span class="i-fluent-color:book-16 xl:text-xl" />
 - ext-3xl: <span class="i-fluent-color:book-16 text-3xl" />
 
-
 ## Disable
 
 ### MarkdownLint
 
 - All rules:
-    - <!-- markdownlint-disable -->
+  - <!-- markdownlint-disable -->
   - <!-- markdownlint-enable -->
 - All rules for the current line:
-    - <!-- markdownlint-disable-line -->
+  - <!-- markdownlint-disable-line -->
 - All rules for the next line:
   - <!-- markdownlint-disable-next-line -->
 - 1+ rules by name:

@@ -34,5 +34,6 @@ features:
     details: A powerful knowledge base management tool that supports a wide variety of plugins and extensions, making knowledge management simpler.
     icon: 🗃
 ---
+
 <!-- markdownlint-disable -->
 <HomePage />

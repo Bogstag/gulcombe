@@ -48,7 +48,7 @@ const creator = {
   org: "Gûlcombê's disciples",
   title: "Creator of Gûlcombë",
   username: "Bogstag",
-} satisfies Creator;
+} as Creator;
 
 const contributor = [
   {
@@ -76,4 +76,3 @@ const metadata = {
 } satisfies Metadata;
 
 export default metadata;
-export type { Metadata };

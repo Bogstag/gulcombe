@@ -3,6 +3,7 @@ description: Vault entry point — embedded dashboards, quick links, current foc
 tags:
   - Index/Start
 ---
+
 # Home
 
 I think this should be the entry for user of the vault. Index is the entry for VitePress.
@@ -10,5 +11,6 @@ I think this should be the entry for user of the vault. Index is the entry for V
 ## Recently Touched
 
 <!-- markdownlint-disable SEMBR001 -->
+
 ![[Pages.base#Last 7 Days]]
 <!-- markdownlint-enable SEMBR001 -->

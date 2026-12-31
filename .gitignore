@@ -1,8 +1,10 @@
 # Obsidian Ordered
-.obsidian/
-!.obsidian/appearance.json
-!.obsidian/hotkeys.json
-!.obsidian/snippets/*.css
+.obsidian/*
+!.obsidian/snippets/
+.obsidian/snippets/*
+!.obsidian/snippets/icons.css
+!.obsidian/snippets/tengwar.css
+!.obsidian/snippets/vars.css
 
 # Vault
 .qmd/

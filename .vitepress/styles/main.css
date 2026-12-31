@@ -1,6 +1,12 @@
 @import "kbd.css";
 @import url("../../.obsidian/snippets/tengwar.css");
-@import url("../../.obsidian/snippets/icons.css");
+@import "custom-icons.css";
+@import url("../../.obsidian/snippets/vars.css");
+
+a.nolebase-route-link-invalid {
+  color: red;
+  opacity: 0.6;
+}
 
 html,
 body {
@@ -175,6 +181,40 @@ body {
 
 .footnotes > .footnotes-list > .footnote-item > p {
   line-height: 18px;
+}
+
+/* Use one tint for all SVG masks. Set it to currentColor to follow the text. */
+:root {
+  --vault-icon-color: light-dark(var(--vp-c-brand-1), #f9e5af);
+}
+
+/* Match Obsidian's file and folder defaults in navigation and document titles. */
+.VPNavMenuLink[href$="/"]:not([href="/"]),
+.VPSidebarItem.collapsible > .item,
+.vault-folder .vp-doc > div > h1 {
+  --vault-icon: var(--vault-folder);
+  --vault-icon-shading: var(--vault-folder-shading);
+}
+
+.VPNavMenuLink > span::before,
+.VPSidebarItem > .item .text::before,
+.vp-doc > div > h1:first-of-type::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.18em;
+  mask: var(--vault-icon, var(--vault-file)) center / contain
+    no-repeat;
+  background-color: var(--vault-icon-color);
+  background-image: var(
+    --vault-icon-shading,
+    var(--vault-file-shading)
+  );
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-blend-mode: luminosity;
 }
 
 /* Override the h1 heading style in the main content */

@@ -58,7 +58,7 @@ export default defineConfig({
       { files: ["renovate.jsonc"], options: { useTabs: true } },
     ],
     printWidth: 70,
-    proseWrap: "never",
+    proseWrap: "preserve",
     sortImports: {
       groups: [
         "type",
@@ -95,6 +95,8 @@ export default defineConfig({
       vue: true,
     },
     ignorePatterns: [
+      // Vendored Custom Icons v1 API contract, kept verbatim for Obsidian consumers.
+      ".config/custom-icons-api.d.ts",
       ".devtools-oxc/",
       ".vite-hooks/",
       ".vitepress/cache/",

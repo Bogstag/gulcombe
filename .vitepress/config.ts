@@ -241,6 +241,23 @@ export default defineConfig({
 
     return head;
   },
+  transformPageData({ relativePath, frontmatter }) {
+    // Folder Notes uses index.md for the folder itself.
+    if (relativePath.endsWith("/index.md")) {
+      frontmatter.pageClass = [frontmatter.pageClass, "vault-folder"];
+    }
+  },
+  vite: {
+    resolve: {
+      // Nólëbase looks up enUS dynamically, which otherwise bundles every date-fns locale.
+      alias: [
+        {
+          find: /^date-fns\/locale$/u,
+          replacement: "date-fns/locale/en-US",
+        },
+      ],
+    },
+  },
   vue: {
     template: {
       transformAssetUrls: {

@@ -4,7 +4,7 @@
   // file:///home/bogge/.markdownlint-cli2.jsonc
   "config": {
     "$schema": "./node_modules/markdownlint-cli2/schema/markdownlint-config-schema.json",
-    // "MD001": { "front_matter_title": "" },
+    "MD001": { "front_matter_title": "" },
     "MD003": { "style": "atx" },
     "MD004": { "style": "dash" },
     "MD007": {
@@ -20,8 +20,8 @@
       "severity": "warning"
     },
     "MD018": true,
-    // "MD022": { "include_front_matter": false },
-    // "MD025": { "front_matter_title": "" },
+    "MD022": { "include_front_matter": false },
+    "MD025": { "front_matter_title": "" },
     "MD029": { "style": "one" },
     "MD033": false,
     "MD035": { "style": "---" },

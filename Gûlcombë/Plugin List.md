@@ -2,6 +2,7 @@
 tags:
   - Software/Obsidian/Plugins
 ---
+
 # Plugin List
 
 Plugins used by Gûlcombë to make everything work. Other plugins is listed here: [[Obsidian Plugins]]
