@@ -1,5 +1,5 @@
 ---
-icon: i-octicon:book-16
+icon: i-octicon-book-16
 ---
 
 # Catalog

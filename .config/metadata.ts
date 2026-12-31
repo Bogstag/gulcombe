@@ -34,7 +34,7 @@ interface Metadata {
 const creator = {
   avatar:
     "https://avatars.githubusercontent.com/u/8104765?v=4&size=64",
-  desc: "Developer specializing in infrastructure maintenance, data analysis, backend development, and DevOps.",
+  desc: "Developer specializing in Business Intelligence (BI), data analysis, and DevOps. I enjoy unwinding with my homelab and exploring the fun aspects of development.",
   emailAliases: ["8104765+Bogstag@users.noreply.github.com"],
   links: [
     {

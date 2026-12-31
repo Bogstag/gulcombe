@@ -125,7 +125,7 @@ body {
 
 /* Responsive styles */
 @media (max-width: 640px) {
-  /* 首页标题样式 */
+  /* Home Page Title Style */
   .VPHomeHero > .container > .main > h1 {
     font-size: 2.5rem;
   }

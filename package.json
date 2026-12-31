@@ -39,6 +39,7 @@
     "vp:fix": "vp check --fix"
   },
   "devDependencies": {
+    "@iconify-json/devicon": "^1.2.96",
     "@iconify-json/eos-icons": "^1.2.4",
     "@iconify-json/fluent-color": "^1.2.21",
     "@iconify-json/ic": "^1.2.4",

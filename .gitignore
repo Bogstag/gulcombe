@@ -1,10 +1,7 @@
 # Obsidian Ordered
 .obsidian/*
-!.obsidian/snippets/
-.obsidian/snippets/*
-!.obsidian/snippets/icons.css
-!.obsidian/snippets/tengwar.css
-!.obsidian/snippets/vars.css
+!.obsidian/snippets
+!.obsidian/snippets/*.css
 
 # Vault
 .qmd/

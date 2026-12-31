@@ -57,11 +57,10 @@ function searchContent(
 }
 
 const nav = [
-  { link: "/", text: "Home" },
   { link: "/Notes/", text: "Notes" },
   { link: "/Catalog/", text: "Catalog" },
   { link: "/Gûlcombë/", text: "Meta" },
-  { link: "/toc", text: "Updates" },
+  // { link: "/toc", text: "Updates" },
 ];
 const sidebar = calculateSidebar([
   { folderName: "Notes", separate: true },

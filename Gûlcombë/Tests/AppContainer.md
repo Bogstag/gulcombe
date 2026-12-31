@@ -1,6 +1,7 @@
 ---
 Result: Works fine in VitePress, not in Obsidian.
 Testing: AppContainer
+icon: i-devicon-markdown
 ---
 
 # AppContainer
